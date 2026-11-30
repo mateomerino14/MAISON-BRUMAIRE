@@ -47,7 +47,7 @@ function TeaEntry({ tea }: { tea: Tea }) {
 export function CollectionSection() {
   return (
     <Stop id="coleccion" className="collection">
-      <h2 className="collection-title">La colección de otoño</h2>
+      <h2 className="collection-title">La colección, después del anochecer</h2>
       <ul className="tea-list">
         {TEAS.map((tea) => (
           <TeaEntry key={tea.id} tea={tea} />

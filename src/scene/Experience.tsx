@@ -10,14 +10,16 @@ import { Leaves } from './Leaves'
 import { preloadModels } from './models'
 import { TeaCup } from './TeaCup'
 import { Teapot } from './Teapot'
+import { Vitrine } from './Vitrine'
 
 const CAMERA_FOV = 34
 const CAMERA_NEAR = 0.1
 const CAMERA_FAR = 60
 const MAX_PIXEL_RATIO = 1.75
 
-const AMBIENT_INTENSITY = 0.35
-const KEY_LIGHT = { position: [4, 7, 5], intensity: 1.4, color: '#FFF4E6' } as const
+const AMBIENT_INTENSITY = 0.12
+const MOON_LIGHT = { position: [-5, 8, 6], intensity: 0.35, color: '#9FB2D6' } as const
+const CANDLE_LIGHT = { position: [1.5, 1.0, 4.0], intensity: 5, distance: 9, decay: 1.6, color: '#FFC98A' } as const
 const ENVIRONMENT_RESOLUTION = 256
 
 /** Panel de luz que se refleja en la porcelana. */
@@ -28,10 +30,10 @@ interface LightformerSetup {
   color: string
 }
 
-const SOFTBOX: LightformerSetup = { position: [0, 6, 2], scale: [8, 3, 1], intensity: 3, color: '#FFF1DE' }
-const LEFT_STRIP: LightformerSetup = { position: [-6, 2, 1], scale: [2, 6, 1], intensity: 1.6, color: '#DCE6F2' }
-const RIGHT_STRIP: LightformerSetup = { position: [6, 2, -2], scale: [2, 6, 1], intensity: 1.2, color: '#DCE6F2' }
-const GOLD_RING: LightformerSetup = { position: [0, 1, -8], scale: 4, intensity: 0.8, color: '#B08D57' }
+const SOFTBOX: LightformerSetup = { position: [0, 6, 2], scale: [8, 3, 1], intensity: 1.1, color: '#FFD9A0' }
+const LEFT_STRIP: LightformerSetup = { position: [-6, 2, 1], scale: [2, 6, 1], intensity: 0.35, color: '#9FB2D6' }
+const RIGHT_STRIP: LightformerSetup = { position: [6, 2, -2], scale: [2, 6, 1], intensity: 0.3, color: '#9FB2D6' }
+const GOLD_RING: LightformerSetup = { position: [0, 1, -8], scale: 4, intensity: 0.6, color: '#B08D57' }
 
 const SHADOW = {
   position: [-3.5, 0.002, -3.5],
@@ -39,19 +41,20 @@ const SHADOW = {
   resolution: 1024,
   far: 2.2,
   blur: 2.6,
-  opacity: 0.32,
-  color: '#1E2B33',
+  opacity: 0.55,
+  color: '#000000',
 } as const
 const START_POSE = sampleCamera(0)
 
 preloadModels()
 
-/** Luz de estudio: un softbox cálido arriba y dos franjas frías que dibujan los reflejos de la porcelana. */
-function StudioLight() {
+/** Luz de noche: una luna fría muy tenue, una vela delante de la tetera y un softbox cálido que deja reflejos en la porcelana. */
+function NightLight() {
   return (
     <>
       <ambientLight intensity={AMBIENT_INTENSITY} />
-      <directionalLight {...KEY_LIGHT} />
+      <directionalLight {...MOON_LIGHT} />
+      <pointLight {...CANDLE_LIGHT} />
       <Environment resolution={ENVIRONMENT_RESOLUTION} frames={1}>
         <Lightformer form="rect" {...SOFTBOX} rotation-x={Math.PI / 2} />
         <Lightformer form="rect" {...LEFT_STRIP} rotation-y={Math.PI / 2} />
@@ -75,7 +78,7 @@ export function Experience() {
         <color attach="background" args={[FOG_COLOR]} />
         <fog attach="fog" args={[FOG_COLOR, FOG_NEAR, FOG_FAR]} />
         <CameraRig />
-        <StudioLight />
+        <NightLight />
         <Suspense fallback={null}>
           <Teapot />
           <TeaCup />
@@ -83,6 +86,7 @@ export function Experience() {
           <Leaves />
           <Collection />
         </Suspense>
+        <Vitrine />
         <ContactShadows {...SHADOW} />
       </Canvas>
     </div>
