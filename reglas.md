@@ -132,7 +132,7 @@ const label = units > 0 ? `En el carrito (${units})` : 'Agregar'
 - Los colores y fuentes se definen como variables en `src/styles/global.css`. En el CSS se usan las variables; una transparencia de un color de la paleta se escribe como `rgb()` del mismo valor. En la escena, los colores van en constantes con nombre.
 - Todo texto debe superar un contraste de 4.5:1 sobre su fondo (3:1 si mide 24 px o más). El oro `#B08D57` es solo para líneas y filetes, nunca para texto.
 - Fraunces para títulos y Figtree para el texto. Las etiquetas de las latas usan las mismas fuentes.
-- Los textos que pasan sobre la escena llevan el velo de bruma.
+- Los textos que pasan sobre la escena llevan el velo de sombra.
 
 ---
 
